@@ -1,0 +1,66 @@
+# NetSlim 26.3
+#
+# 原则：只处理服务器 -> 玩家的出站包，玩家上行包完全不碰。
+# 没有在代码里明确分类的包一律按“关键包”处理：不合并、不裁剪、不延迟。
+# 所有会改变客户端最终状态的包（区块、容器、生命、传送、聊天等）都不会被丢弃。
+
+enabled: true
+
+# 打印每次注入/移除管道、压力升级降级、丢弃原因等调试日志。
+debug: false
+
+coalesce:
+  # 同一 tick 内同一坐标的方块更新合并成一个最终状态。
+  # 爆炸、批量放置/破坏、红石机器场景下收益最大；延迟上限 1 tick（正常 50ms）。
+  block-updates: true
+
+  # 同一 tick 内同一坐标的方块实体 NBT 只保留最后一份。
+  block-entity-data: true
+
+  # 同一 tick 内同一实体的元数据按 DataValue id 合并，不同字段都会保留。
+  entity-data: true
+
+  # 同一 tick 内同一实体的挥手动画去重（动画本身会重复触发，去重不改变观感）。
+  animate: true
+
+trim:
+  particles:
+    # 超过 max-distance 的粒子包直接丢弃。
+    # alwaysShow / overrideLimiter 的粒子永远保留（通常与游戏机制相关）。
+    enabled: true
+    max-distance: 32.0
+    # 单个粒子包的最大数量；0 表示不改写。大于该值的包会被改写成较小的 count。
+    max-count: 0
+    keep-always-show: true
+
+  sounds:
+    # 默认关闭：声音会影响听声辨位，只建议在带宽确实紧张时开启。
+    enabled: false
+    max-distance: 48.0
+    # 音量大于该值的声源不裁剪（通常是重要提示音）。
+    max-volume: 1.0
+
+  world-events:
+    # 非全局世界事件（箱子开合、门、音符盒、粒子事件等）按距离裁剪。
+    # isGlobalEvent() 的事件（天气、末影龙等）永远保留。
+    enabled: true
+    max-distance: 48.0
+
+pressure:
+  # 核心机制：Netty 出站队列接近高水位时，先丢装饰性包，保护关键包的延迟。
+  enabled: true
+  # 剩余可写空间低于该字节数时进入 1 级压力（高水位默认 64 KiB）。
+  warn-bytes: 16384
+  # 通道恢复可写后，连续多少 tick 才降一级，避免抖动。
+  recover-ticks: 40
+  # 是否允许 3 级压力（额外丢弃时间同步包）。默认关闭。
+  allow-level-3: false
+
+throttle:
+  # 时间同步包最小间隔（tick）。0 = 不限制。
+  # 26.3 换了世界时钟系统，默认保持原样；确认无副作用后再开。
+  time-update-interval: 0
+
+stats:
+  # 每隔多少秒把汇总写进控制台；0 = 关闭。
+  log-interval-seconds: 0

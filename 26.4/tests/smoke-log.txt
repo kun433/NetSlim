@@ -1,0 +1,5 @@
+[20:14:28 INFO]: [NetSlim] Loading server plugin NetSlim v1.0.0
+[20:14:30 INFO]: [NetSlim] Enabling NetSlim v1.0.0
+[20:14:30 INFO]: [NetSlim] NetSlim enabled (26.3): coalescing + backpressure-aware trimming
+[20:14:30 INFO]: Done (12.573s)! For help, type "help"
+[20:14:46 INFO]: [NetSlim] Disabling NetSlim v1.0.0

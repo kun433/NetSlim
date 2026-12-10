@@ -1,0 +1,19 @@
+name: NetSlim
+version: '1.0.0'
+main: com.netslim.NetSlimPlugin
+api-version: '26.4'
+description: Coalesces redundant outbound packets and trims decorative traffic when the link is congested.
+author: NetSlim
+website: https://github.com/kun433/NetSlim
+
+commands:
+  netslim:
+    description: NetSlim administration
+    usage: /netslim <status|player|reset|reload|debug>
+    aliases: [ns]
+    permission: netslim.admin
+
+permissions:
+  netslim.admin:
+    description: Access to /netslim
+    default: op
